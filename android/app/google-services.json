@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "756957292061",
+    "project_id": "order-simulator-5ecea",
+    "storage_bucket": "order-simulator-5ecea.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:756957292061:android:e108dd9154cdb9ba06c8f4",
+        "android_client_info": {
+          "package_name": "com.example.order_helper"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "756957292061-oldd1nh73i10kfscj15j2ffv13rg57se.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBHrw6zsI5V7mNXkddlE_fJlE3VlkrdnZ0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "756957292061-oldd1nh73i10kfscj15j2ffv13rg57se.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "756957292061-o6c2tgqrjps8ir309uhmnv7ot0pgg4na.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.orderHelper"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

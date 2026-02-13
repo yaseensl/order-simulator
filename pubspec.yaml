@@ -1,0 +1,57 @@
+name: order_helper
+description: A new Flutter project.
+publish_to: 'none'
+#version: 0.1.0
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.5 <4.0.0'
+  #sdk: '>=2.12.0 <3.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  google_nav_bar: ^5.0.6
+  cupertino_icons: ^1.0.2
+  #circle_wheel_scroll: ^0.0.1+1
+  carousel_slider: ^4.0.0
+  circular_motion: ^0.0.3
+  circle_list: ^1.0.5
+  flutter_svg: ^2.0.7
+  translator: ^0.1.7
+  fluttertoast: ^8.0.8
+  line_awesome_flutter: ^2.0.0
+  firebase_core: ^2.15.0
+  get: ^4.6.1
+  provider:
+  firebase_database: ^10.2.4
+
+  chat_gpt_sdk:
+    git:
+      url: https://github.com/iampawan/Flutter-ChatGPT.git
+
+  flutter_dotenv: ^5.0.2
+  velocity_x: ^4.1.0
+  google_fonts: ^4.0.4
+  cloud_firestore: ^4.8.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+  - lib/images/
+
+  - lib/assets/
+  - lib/assets/bakery/
+  - lib/assets/drinks/
+  - lib/assets/category/
+  - lib/assets/hot teas/
+  - lib/assets/hot coffee/
+
+  #- .env
