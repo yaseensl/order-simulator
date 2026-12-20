@@ -21,7 +21,7 @@ class _SentenceGeneratorHomeScreenState
   @override
   void initState() {
     super.initState();
-    filteredNotes = sampleNotes;
+    filteredNotes = List<Note>.of(sampleNotes);
   }
 
   List<Note> sortNotesByModifiedTime(List<Note> notes) {
@@ -130,7 +130,7 @@ class _SentenceGeneratorHomeScreenState
               itemBuilder: (context, index) {
                 return Card(
                   margin: const EdgeInsets.only(bottom: 20),
-                  color: getRandomColor(),
+                  color: backgroundColors[filteredNotes[index].id % backgroundColors.length],
                   elevation: 3,
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),
@@ -145,7 +145,7 @@ class _SentenceGeneratorHomeScreenState
                                 EditScreen(note: filteredNotes[index]),
                           ),
                         );
-                        if (result != null) {
+                        if (mounted && result != null) {
                           setState(() {
                             int originalIndex =
                                 sampleNotes.indexOf(filteredNotes[index]);
@@ -198,7 +198,7 @@ class _SentenceGeneratorHomeScreenState
                       trailing: IconButton(
                         onPressed: () async {
                           final result = await confirmDialog(context);
-                          if (result != null && result) {
+                          if (mounted && result != null && result) {
                             deleteNote(index);
                           }
                         },
@@ -223,15 +223,15 @@ class _SentenceGeneratorHomeScreenState
             ),
           );
 
-          if (result != null) {
+          if (mounted && result != null) {
             setState(
               () {
                 sampleNotes.add(Note(
-                    id: sampleNotes.length,
+                    id: nextNoteId(),
                     title: result[0],
                     content: result[1],
                     modifiedTime: DateTime.now()));
-                filteredNotes = sampleNotes;
+                filteredNotes = List<Note>.of(sampleNotes);
               },
             );
           }

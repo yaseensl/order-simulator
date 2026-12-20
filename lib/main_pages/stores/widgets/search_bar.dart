@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 class StoresSearchBar extends StatelessWidget {
+  final ValueChanged<String>? onChanged;
   const StoresSearchBar({
     Key? key,
+    this.onChanged,
   }) : super(key: key);
 
   @override
@@ -15,6 +17,7 @@ class StoresSearchBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(29.5),
       ),
       child: TextField(
+        onChanged: onChanged,
         decoration: InputDecoration(
           hintText: "Search",
           icon: Image.asset("lib/images/search.png"),

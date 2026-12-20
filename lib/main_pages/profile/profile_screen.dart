@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:order_helper/demo_profile.dart';
 import 'package:line_awesome_flutter/line_awesome_flutter.dart';
 import 'package:order_helper/main_pages/profile/constants/color.dart';
 import 'package:order_helper/main_pages/profile/image_string.dart';
@@ -9,12 +10,16 @@ import 'package:order_helper/main_pages/profile/profile_subpages/saved.dart';
 import 'package:order_helper/main_pages/profile/update_profile_screen.dart';
 import 'package:order_helper/main_pages/profile/widget/profile_menu.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({Key? key}) : super(key: key);
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var isDark = MediaQuery.of(context).platformBrightness == Brightness.dark;
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.deepPurple[300],
@@ -23,11 +28,7 @@ class ProfileScreen extends StatelessWidget {
           'Profile',
           style: TextStyle(fontSize: 24),
         ),
-        actions: [
-          IconButton(
-              onPressed: () {},
-              icon: Icon(isDark ? LineAwesomeIcons.sun : LineAwesomeIcons.moon))
-        ],
+
       ),
       body: SingleChildScrollView(
         child: Container(
@@ -63,23 +64,24 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 10),
-              Text(tProfileHeading,
-                  style: Theme.of(context).textTheme.headline4),
-              Text(tProfileSubHeading,
-                  style: Theme.of(context).textTheme.bodyText2),
+              Text(DemoProfile.name,
+                  style: Theme.of(context).textTheme.headlineMedium),
+              Text(DemoProfile.firstLanguage + " / " + DemoProfile.secondLanguage,
+                  style: Theme.of(context).textTheme.bodyMedium),
               const SizedBox(height: 20),
 
               /// -- BUTTON
               SizedBox(
                 width: 200,
                 child: ElevatedButton(
-                  onPressed: () {
-                    Navigator.push(
+                  onPressed: () async {
+                    await Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => const UpdateProfileScreen(),
                       ),
                     );
+                    if (mounted) setState(() {});
                   },
                   style: ElevatedButton.styleFrom(
                       backgroundColor: tPrimaryColor,
@@ -114,14 +116,7 @@ class ProfileScreen extends StatelessWidget {
                   );
                 },
               ),
-              ProfileMenuWidget(
-                  title: "Billing Details",
-                  icon: LineAwesomeIcons.wallet,
-                  onPress: () {}),
-              ProfileMenuWidget(
-                  title: "User Management",
-                  icon: LineAwesomeIcons.user_check,
-                  onPress: () {}),
+
               const Divider(),
               const SizedBox(height: 10),
               ProfileMenuWidget(
@@ -144,9 +139,8 @@ class ProfileScreen extends StatelessWidget {
                           ElevatedButton(
                             onPressed: () {
                               Navigator.pop(context);
-                              // Perform logout logic here
-                              // Navigation to the login or home screen after logout can be done using Navigator
-                              // For example, Navigator.pushReplacementNamed(context, '/login');
+                              DemoProfile.clear();
+                              Navigator.of(context, rootNavigator: true).pushNamedAndRemoveUntil('login', (_) => false);
                             },
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.redAccent,
