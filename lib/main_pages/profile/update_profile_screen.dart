@@ -1,150 +1,41 @@
 import 'package:flutter/material.dart';
-//import 'package:get/get.dart';
-import 'package:line_awesome_flutter/line_awesome_flutter.dart';
-import 'package:order_helper/main_pages/profile/constants/color.dart';
-import 'package:order_helper/main_pages/profile/constants/sizes.dart';
+import 'package:order_helper/demo_profile.dart';
 import 'package:order_helper/main_pages/profile/image_string.dart';
-import 'package:order_helper/main_pages/profile/constants/text_string.dart';
 
-class UpdateProfileScreen extends StatelessWidget {
-  const UpdateProfileScreen({Key? key}) : super(key: key);
-
+class UpdateProfileScreen extends StatefulWidget {
+  const UpdateProfileScreen({super.key});
   @override
-  Widget build(BuildContext context) {
-    //final controller = Get.put(ProfileController());
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.deepPurple[300],
-        leading: IconButton(
-            onPressed: () {
-              Navigator.pop(context);
-            },
-            icon: const Icon(LineAwesomeIcons.angle_left)),
-        title: const Text(
-          'Edit Profile',
-          style: TextStyle(fontSize: 24),
-        ),
-      ),
-      body: SingleChildScrollView(
-        child: Container(
-          padding: const EdgeInsets.all(tDefaultSize),
-          child: Column(
-            children: [
-              // -- IMAGE with ICON
-              Stack(
-                children: [
-                  SizedBox(
-                    width: 120,
-                    height: 120,
-                    child: ClipRRect(
-                        borderRadius: BorderRadius.circular(100),
-                        child: const Image(image: AssetImage(tProfileImage))),
-                  ),
-                  Positioned(
-                    bottom: 0,
-                    right: 0,
-                    child: Container(
-                      width: 35,
-                      height: 35,
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(100),
-                          color: tPrimaryColor),
-                      child: const Icon(LineAwesomeIcons.camera,
-                          color: Colors.black, size: 20),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 50),
-
-              // -- Form Fields
-              Form(
-                child: Column(
-                  children: [
-                    TextFormField(
-                      decoration: const InputDecoration(
-                          label: Text(tName),
-                          prefixIcon: Icon(LineAwesomeIcons.user)),
-                    ),
-                    const SizedBox(height: tFormHeight - 20),
-                    TextFormField(
-                      decoration: const InputDecoration(
-                          label: Text(tFirstLanguage),
-                          prefixIcon: Icon(LineAwesomeIcons.envelope_1)),
-                    ),
-                    const SizedBox(height: tFormHeight - 20),
-                    TextFormField(
-                      decoration: const InputDecoration(
-                          label: Text(tSecondLanguage),
-                          prefixIcon: Icon(LineAwesomeIcons.phone)),
-                    ),
-                    const SizedBox(height: tFormHeight - 20),
-                    /*TextFormField(
-                      obscureText: true,
-                      decoration: InputDecoration(
-                        label: const Text(tPassword),
-                        prefixIcon: const Icon(Icons.fingerprint),
-                        suffixIcon: IconButton(
-                            icon: const Icon(LineAwesomeIcons.eye_slash),
-                            onPressed: () {}),
-                      ),
-                    ),*/
-                    const SizedBox(height: tFormHeight),
-
-                    // -- Form Submit Button
-                    SizedBox(
-                      width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.pop(context);
-                        }, // save edited porfile to the database
-                        style: ElevatedButton.styleFrom(
-                            backgroundColor: tPrimaryColor,
-                            side: BorderSide.none,
-                            shape: const StadiumBorder()),
-                        child: const Text(tEditProfile,
-                            style: TextStyle(color: tDarkColor)),
-                      ),
-                    ),
-                    const SizedBox(height: tFormHeight),
-
-                    // -- Created Date and Delete Button
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text.rich(
-                          TextSpan(
-                            text: tJoined,
-                            style: TextStyle(fontSize: 12),
-                            children: [
-                              TextSpan(
-                                  text: tJoinedAt,
-                                  style: TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 12))
-                            ],
-                          ),
-                        ),
-                        ElevatedButton(
-                          onPressed: () {},
-                          style: ElevatedButton.styleFrom(
-                              backgroundColor:
-                                  Colors.redAccent.withOpacity(0.1),
-                              elevation: 0,
-                              foregroundColor: Colors.red,
-                              shape: const StadiumBorder(),
-                              side: BorderSide.none),
-                          child: const Text(tDelete),
-                        ),
-                      ],
-                    )
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  State<UpdateProfileScreen> createState() => _UpdateProfileScreenState();
+}
+class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
+  final _name = TextEditingController(text: DemoProfile.name);
+  final _first = TextEditingController(text: DemoProfile.firstLanguage);
+  final _second = TextEditingController(text: DemoProfile.secondLanguage);
+  final _form = GlobalKey<FormState>();
+  @override
+  void dispose() { _name.dispose(); _first.dispose(); _second.dispose(); super.dispose(); }
+  Widget field(String label, TextEditingController controller) => Padding(
+    padding: const EdgeInsets.only(bottom: 20),
+    child: TextFormField(controller: controller,
+      decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
+      validator: (v) => v == null || v.trim().isEmpty || v.trim().length > 80 ? 'Enter 1–80 characters' : null),
+  );
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(backgroundColor: Colors.deepPurple[300], title: const Text('Edit Profile')),
+    body: SingleChildScrollView(padding: const EdgeInsets.all(24), child: Form(key: _form,
+      child: Column(children: [
+        Image.asset(tProfileImage, width: 120, height: 120),
+        const SizedBox(height: 40),
+        field('Name', _name), field('First Language', _first), field('Second Language', _second),
+        ElevatedButton(onPressed: () {
+          if (!_form.currentState!.validate()) return;
+          DemoProfile.name = _name.text.trim();
+          DemoProfile.firstLanguage = _first.text.trim();
+          DemoProfile.secondLanguage = _second.text.trim();
+          Navigator.pop(context);
+        }, child: const Text('Save Profile')),
+      ]),
+    )),
+  );
 }

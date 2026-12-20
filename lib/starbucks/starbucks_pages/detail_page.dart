@@ -141,7 +141,7 @@ class _DetailPageState extends State<DetailPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      ...List.generate(sizeOptions.length, (index) {
+                      ...List.generate(sizeOptions.length - 1, (index) {
                         return GestureDetector(
                           onTap: () {
                             setState(() {
@@ -225,7 +225,16 @@ class _DetailPageState extends State<DetailPage> {
                         onPressed: () {
                           final cartProvider =
                               Provider.of<CartProvider>(context, listen: false);
-                          cartProvider.addItemToCart(widget.product);
+                          cartProvider.addItemToCart(Product(
+                            category: widget.product.category,
+                            image: widget.product.image,
+                            name: widget.product.name,
+                            price: widget.product.price,
+                            size: sizeOptions[selectedSize].name == 'Custom' ? null : sizeOptions[selectedSize].name,
+                          ));
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Added to order')),
+                          );
                         },
                         child: const Center(
                           child: Text(

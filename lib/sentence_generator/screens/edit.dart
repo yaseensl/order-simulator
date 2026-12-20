@@ -17,11 +17,18 @@ class _EditScreenState extends State<EditScreen> {
   void initState() {
     // TODO: implement initState
     if (widget.note != null) {
-      _titleController = TextEditingController(text: widget.note!.title);
-      _contentController = TextEditingController(text: widget.note!.content);
+      _titleController.text = widget.note!.title;
+      _contentController.text = widget.note!.content;
     }
 
     super.initState();
+  }
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _contentController.dispose();
+    super.dispose();
   }
 
   @override

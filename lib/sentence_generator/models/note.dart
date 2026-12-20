@@ -75,3 +75,13 @@ List<Note> sampleNotes = [
     modifiedTime: DateTime(2023, 2, 1, 12, 34),
   ),*/
 ];
+
+int nextNoteId() => sampleNotes.fold<int>(-1, (max, note) => note.id > max ? note.id : max) + 1;
+
+void addOrderPracticeNote(String store, Iterable<String> items) {
+  final counts = <String, int>{};
+  for (final item in items) { counts[item] = (counts[item] ?? 0) + 1; }
+  if (counts.isEmpty) return;
+  final lines = counts.entries.map((entry) => "I would like ${entry.value} × ${entry.key}, please.");
+  sampleNotes.add(Note(id: nextNoteId(), title: "$store Order", content: lines.join("\n"), modifiedTime: DateTime.now()));
+}

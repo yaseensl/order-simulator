@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:order_helper/sentence_generator/models/note.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:order_helper/sentence_generator/sentence_generator_main.dart';
 import 'package:provider/provider.dart';
@@ -79,13 +80,13 @@ class CartPage extends StatelessWidget {
               // total amount + pay now
 
               Padding(
-                padding: const EdgeInsets.all(36.0),
+                padding: const EdgeInsets.all(16.0),
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     color: Colors.green,
                   ),
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(12),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -112,14 +113,14 @@ class CartPage extends StatelessWidget {
 
                       // pay now
                       GestureDetector(
-                        onTap: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) {
-                              return const SentenceGenerator();
-                            },
-                          ),
-                        ),
+                        onTap: () {
+                          if (value.cartItems.isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Add items to your order first.')));
+                            return;
+                          }
+                          addOrderPracticeNote('In-N-Out', value.cartItems.map<String>((item) => item[0] as String));
+                          Navigator.push(context, MaterialPageRoute(builder: (context) => const SentenceGenerator()));
+                        },
                         child: Container(
                           decoration: BoxDecoration(
                             border: Border.all(color: Colors.green.shade200),
@@ -131,7 +132,7 @@ class CartPage extends StatelessWidget {
                           child: const Row(
                             children: [
                               Text(
-                                'Generate Sentences Now',
+                                'Generate Sentences',
                                 style: TextStyle(color: Colors.white),
                               ),
                               Icon(

@@ -1,5 +1,5 @@
 name: order_helper
-description: A new Flutter project.
+description: Food ordering and English language practice demo.
 publish_to: 'none'
 #version: 0.1.0
 version: 1.0.0+1
@@ -24,7 +24,8 @@ dependencies:
   line_awesome_flutter: ^2.0.0
   firebase_core: ^2.15.0
   get: ^4.6.1
-  provider:
+  provider: ^6.0.5
+  intl: ^0.18.1
   firebase_database: ^10.2.4
 
   chat_gpt_sdk:
@@ -54,4 +55,9 @@ flutter:
   - lib/assets/hot teas/
   - lib/assets/hot coffee/
 
-  #- .env
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: lib/assets/fonts/Poppins-Regular.ttf
+        - asset: lib/assets/fonts/Poppins-Medium.ttf
+          weight: 500
